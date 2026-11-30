@@ -1,0 +1,2 @@
+alert http any any -> 10.10.20.10 8080 (msg:"DET-03 LAB HTTP probe"; flow:established,to_server; http.method; content:"GET"; bsize:3; http.uri; content:"/lab/probe"; bsize:10; http.header; content:"X-Lab-Test|3a|"; nocase; pcre:"/(?:^|\r\n)(?i:X-Lab-Test):[ \t]*course-ids-check[ \t]*(?:\r\n|$)/"; sid:1000003; rev:1;)
+alert tcp any any -> 10.10.20.10 any (msg:"DET-04 LAB high SYN rate"; flow:stateless; tcp.flags:S,CE; threshold:type both,track by_src,count 21,seconds 60; sid:1000004; rev:1;)

@@ -1,0 +1,10 @@
+/var/log/lab-app/*.json {
+    daily
+    rotate 7
+    missingok
+    notifempty
+    compress
+    delaycompress
+    create 0640 labapp labapp
+    su labapp labapp
+}
